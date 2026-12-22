@@ -1,29 +1,35 @@
-
 <?php
+/**
+ * Elementor Widget: IV Hero Section
+ *
+ * @package IV_Landing
+ * @since   1.0.0
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 class SP_Demo_Dental_Plus_Hero_Widget extends \Elementor\Widget_Base {
 
-    public function get_name(): string {
-        return 'dental_plus_hero';
+    public function get_name() {
+        return 'demo-dental-plus-hero';
     }
 
-    public function get_title(): string {
-        return 'هیرو دنتال پلاس';
+    public function get_title() {
+        return __( ' هیرو دنتال پلاس', 'iv-landing' );
     }
 
-    public function get_icon(): string {
+    public function get_icon() {
         return 'eicon-banner';
     }
 
-    public function get_categories(): array {
-        return [ 'sp_dental_plus' ];
+    public function get_categories() {
+        return array( 'sp_dental_plus' );
     }
 
-    public function get_keywords(): array {
-        return [ 'hero', 'banner', 'دنتال پلاس', 'هیرو', 'بنر' ];
+    public function get_keywords() {
+        return array( 'hero', 'banner', 'هیرو', 'iv', 'landing' );
     }
 
     /**
@@ -42,634 +48,815 @@ class SP_Demo_Dental_Plus_Hero_Widget extends \Elementor\Widget_Base {
         return array( 'sp-demo-01-script' );
     }
 
-    protected function register_controls(): void {
 
-        /* -------------------------------------------------
-         * محتوا
-         * ------------------------------------------------- */
+    protected function register_controls() {
 
+        /* =========================================================
+         * 1) محتوا: تصویر پس‌زمینه
+         * ========================================================= */
         $this->start_controls_section(
-                'section_hero_content',
-                [
-                        'label' => 'محتوای هیرو',
+                'section_bg',
+                array(
+                        'label' => __( 'تصویر پس‌زمینه', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-                ]
+                )
         );
 
         $this->add_control(
-                'hero_image',
-                [
-                        'label'   => 'تصویر پس‌زمینه',
-                        'type'    => \Elementor\Controls_Manager::MEDIA,
-                        'default' => [
-                                'url' => 'images/hero.webp',
-                        ],
-                ]
+                'bg_source',
+                array(
+                        'label'   => __( 'منبع تصویر', 'iv-landing' ),
+                        'type'    => \Elementor\Controls_Manager::SELECT,
+                        'default' => 'default',
+                        'options' => array(
+                                'default' => __( 'تصویر پیش‌فرض طرح', 'iv-landing' ),
+                                'custom'  => __( 'تصویر سفارشی', 'iv-landing' ),
+                        ),
+                )
         );
 
         $this->add_control(
-                'hero_image_alt',
-                [
-                        'label'   => 'متن جایگزین تصویر',
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'فضای روشن و مدرن کلینیک دنتال پلاس با نور طبیعی',
-                ]
+                'bg_image',
+                array(
+                        'label'     => __( 'انتخاب تصویر', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::MEDIA,
+                        'default'   => array( 'url' => '' ),
+                        'condition' => array( 'bg_source' => 'custom' ),
+                )
+        );
+
+        $this->add_control(
+                'bg_alt',
+                array(
+                        'label'       => __( 'متن جایگزین (Alt)', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'فضای روشن و مدرن کلینیک دنتال پلاس با نور طبیعی',
+                        'label_block' => true,
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 2) محتوا: متن‌ها
+         * ========================================================= */
+        $this->start_controls_section(
+                'section_texts',
+                array(
+                        'label' => __( 'متن‌ها', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
         );
 
         $this->add_control(
                 'eyebrow_text',
-                [
-                        'label'   => 'متن بالای عنوان',
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'DENTAL PLUS | دنتال پلاس',
-                ]
+                array(
+                        'label'       => __( 'برچسب کوچک (Eyebrow)', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'DENTAL PLUS | دنتال پلاس',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
                 'title',
-                [
-                        'label'       => 'عنوان اصلی',
+                array(
+                        'label'       => __( 'عنوان اصلی (H1)', 'iv-landing' ),
                         'type'        => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'        => 3,
                         'default'     => 'لبخندی زیبا، آغاز حس بهتر نسبت به خودتان',
-                        'placeholder' => 'عنوان اصلی هیرو را وارد کنید',
-                ]
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
-                'description',
-                [
-                        'label'   => 'توضیحات',
-                        'type'    => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'    => 4,
-                        'default' => 'در دنتال پلاس، سلامت و زیبایی لبخند شما با رویکردی تخصصی، تجهیزات مدرن و توجه به نیازهای فردی همراه است. تجربه‌ای متفاوت از مراقبت دندانپزشکی را با ما آغاز کنید.',
-                ]
+                'subtitle',
+                array(
+                        'label'       => __( 'زیرعنوان', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXTAREA,
+                        'default'     => 'در دنتال پلاس، سلامت و زیبایی لبخند شما با رویکردی تخصصی، تجهیزات مدرن و توجه به نیازهای فردی همراه است. تجربه‌ای متفاوت از مراقبت دندانپزشکی را با ما آغاز کنید.',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
                 'trust_text',
-                [
-                        'label'   => 'متن اعتمادسازی',
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'سلامت لبخند شما، اولویت ماست.',
-                ]
-        );
-
-        $this->end_controls_section();
-
-        /* -------------------------------------------------
-         * دکمه اول
-         * ------------------------------------------------- */
-
-        $this->start_controls_section(
-                'section_primary_button',
-                [
-                        'label' => 'دکمه اصلی',
-                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-                ]
-        );
-
-        $this->add_control(
-                'primary_button_text',
-                [
-                        'label'   => 'متن دکمه',
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'رزرو نوبت',
-                ]
-        );
-
-        $this->add_control(
-                'primary_button_url',
-                [
-                        'label'       => 'لینک دکمه',
-                        'type'        => \Elementor\Controls_Manager::URL,
-                        'placeholder' => '#iv-booking',
-                        'default'     => [
-                                'url' => '#iv-booking',
-                        ],
-                        'options' => [ 'url', 'is_external', 'nofollow' ],
-                ]
-        );
-
-        $this->add_control(
-                'primary_button_icon',
-                [
-                        'label'   => 'آیکون دکمه',
-                        'type'    => \Elementor\Controls_Manager::ICONS,
-                        'default' => [
-                                'value'   => 'fas fa-chevron-left',
-                                'library' => 'fa-solid',
-                        ],
-                ]
-        );
-
-        $this->end_controls_section();
-
-        /* -------------------------------------------------
-         * دکمه دوم
-         * ------------------------------------------------- */
-
-        $this->start_controls_section(
-                'section_secondary_button',
-                [
-                        'label' => 'دکمه دوم',
-                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-                ]
-        );
-
-        $this->add_control(
-                'secondary_button_text',
-                [
-                        'label'   => 'متن دکمه',
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'مشاهده خدمات',
-                ]
-        );
-
-        $this->add_control(
-                'secondary_button_url',
-                [
-                        'label'       => 'لینک دکمه',
-                        'type'        => \Elementor\Controls_Manager::URL,
-                        'placeholder' => '#iv-services',
-                        'default'     => [
-                                'url' => '#iv-services',
-                        ],
-                        'options' => [ 'url', 'is_external', 'nofollow' ],
-                ]
-        );
-
-        $this->add_control(
-                'secondary_button_icon',
-                [
-                        'label'   => 'آیکون دکمه',
-                        'type'    => \Elementor\Controls_Manager::ICONS,
-                        'default' => [
-                                'value'   => 'far fa-comment-dots',
-                                'library' => 'fa-regular',
-                        ],
-                ]
-        );
-
-        $this->end_controls_section();
-
-        /* -------------------------------------------------
-         * تنظیمات نمایش
-         * ------------------------------------------------- */
-
-        $this->start_controls_section(
-                'section_hero_settings',
-                [
-                        'label' => 'تنظیمات نمایش',
-                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-                ]
-        );
-
-        $this->add_control(
-                'show_pattern',
-                [
-                        'label'        => 'نمایش طرح تزئینی',
-                        'type'         => \Elementor\Controls_Manager::SWITCHER,
-                        'label_on'     => 'نمایش',
-                        'label_off'    => 'مخفی',
-                        'return_value' => 'yes',
-                        'default'      => 'yes',
-                ]
-        );
-
-        $this->add_control(
-                'show_blobs',
-                [
-                        'label'        => 'نمایش عناصر تزئینی',
-                        'type'         => \Elementor\Controls_Manager::SWITCHER,
-                        'label_on'     => 'نمایش',
-                        'label_off'    => 'مخفی',
-                        'return_value' => 'yes',
-                        'default'      => 'yes',
-                ]
-        );
-
-        $this->add_control(
-                'show_scroll',
-                [
-                        'label'        => 'نمایش راهنمای اسکرول',
-                        'type'         => \Elementor\Controls_Manager::SWITCHER,
-                        'label_on'     => 'نمایش',
-                        'label_off'    => 'مخفی',
-                        'return_value' => 'yes',
-                        'default'      => 'yes',
-                ]
+                array(
+                        'label'       => __( 'متن اعتماد (پایین دکمه‌ها)', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'سلامت لبخند شما، اولویت ماست.',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
                 'scroll_text',
-                [
-                        'label'     => 'متن راهنمای اسکرول',
-                        'type'      => \Elementor\Controls_Manager::TEXT,
-                        'default'   => 'اسکرول',
-                        'condition' => [
-                                'show_scroll' => 'yes',
-                        ],
-                ]
+                array(
+                        'label'       => __( 'متن اسکرول', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'اسکرول',
+                        'label_block' => true,
+                )
         );
 
         $this->end_controls_section();
 
-        /* -------------------------------------------------
-         * استایل عنوان و متن
-         * ------------------------------------------------- */
-
+        /* =========================================================
+         * 3) محتوا: دکمه اول (Primary CTA)
+         * ========================================================= */
         $this->start_controls_section(
-                'section_hero_style',
-                [
-                        'label' => 'استایل محتوای هیرو',
+                'section_cta_primary',
+                array(
+                        'label' => __( 'دکمه اصلی (رزرو نوبت)', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
+        );
+
+        $this->add_control(
+                'cta1_text',
+                array(
+                        'label'       => __( 'متن دکمه', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'رزرو نوبت',
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'cta1_link',
+                array(
+                        'label'       => __( 'لینک دکمه', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::URL,
+                        'default'     => array(
+                                'url'         => '#iv-booking',
+                                'is_external' => false,
+                                'nofollow'    => false,
+                        ),
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'cta1_icon',
+                array(
+                        'label'            => __( 'آیکون دکمه', 'iv-landing' ),
+                        'type'             => \Elementor\Controls_Manager::ICONS,
+                        'fa4compatibility' => 'cta1_icon_fa4',
+                        'default'          => array(
+                                'value'   => 'fas fa-chevron-left',
+                                'library' => 'fa-solid',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 4) محتوا: دکمه دوم (Secondary CTA)
+         * ========================================================= */
+        $this->start_controls_section(
+                'section_cta_secondary',
+                array(
+                        'label' => __( 'دکمه دوم (مشاهده خدمات)', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
+        );
+
+        $this->add_control(
+                'cta2_text',
+                array(
+                        'label'       => __( 'متن دکمه', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'مشاهده خدمات',
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'cta2_link',
+                array(
+                        'label'       => __( 'لینک دکمه', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::URL,
+                        'default'     => array(
+                                'url'         => '#iv-services',
+                                'is_external' => false,
+                                'nofollow'    => false,
+                        ),
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'cta2_icon',
+                array(
+                        'label'            => __( 'آیکون دکمه', 'iv-landing' ),
+                        'type'             => \Elementor\Controls_Manager::ICONS,
+                        'fa4compatibility' => 'cta2_icon_fa4',
+                        'default'          => array(
+                                'value'   => 'fas fa-comment-dots',
+                                'library' => 'fa-solid',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 5) استایل: پس‌زمینه و Overlay
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_bg',
+                array(
+                        'label' => __( 'پس‌زمینه و Overlay', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
+                )
+        );
+
+        $this->add_responsive_control(
+                'hero_height',
+                array(
+                        'label'      => __( 'ارتفاع سکشن', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'vh' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 200, 'max' => 1200 ),
+                                'vh' => array( 'min' => 30, 'max' => 100 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero' => 'min-height: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'overlay_color',
+                array(
+                        'label'     => __( 'رنگ Overlay', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-overlay' => 'background: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'pattern_opacity',
+                array(
+                        'label'      => __( 'شفافیت Pattern', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( '%' ),
+                        'range'      => array(
+                                '%' => array( 'min' => 0, 'max' => 100 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-pattern' => 'opacity: calc({{SIZE}} / 100) !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 6) استایل: برچسب کوچک (Eyebrow)
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_eyebrow',
+                array(
+                        'label' => __( 'برچسب کوچک', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
         );
 
         $this->add_control(
                 'eyebrow_color',
-                [
-                        'label'     => 'رنگ متن بالای عنوان',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-eyebrow' => 'color: {{VALUE}};',
-                        ],
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-eyebrow' => 'color: {{VALUE}} !important;',
+                        ),
+                )
         );
 
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'eyebrow_typography',
-                        'label'    => 'تایپوگرافی متن بالای عنوان',
-                        'selector' => '{{WRAPPER}} .iv-hero-eyebrow',
-                ]
+        $this->add_control(
+                'eyebrow_dot_color',
+                array(
+                        'label'     => __( 'رنگ نقطه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-eyebrow .iv-dot' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'eyebrow_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 28 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-eyebrow' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 7) استایل: عنوان H1
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_title',
+                array(
+                        'label' => __( 'عنوان اصلی', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_responsive_control(
+                'title_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 18, 'max' => 100 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-title' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->add_control(
                 'title_color',
-                [
-                        'label'     => 'رنگ عنوان',
+                array(
+                        'label'     => __( 'رنگ عنوان', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-title' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'title_typography',
-                        'label'    => 'تایپوگرافی عنوان',
-                        'selector' => '{{WRAPPER}} .iv-hero-title',
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-title' => 'color: {{VALUE}} !important;',
+                        ),
+                )
         );
 
         $this->add_control(
-                'description_color',
-                [
-                        'label'     => 'رنگ توضیحات',
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-sub' => 'color: {{VALUE}};',
-                        ],
-                ]
+                'title_font_weight',
+                array(
+                        'label'     => __( 'وزن فونت', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::SELECT,
+                        'options'   => array(
+                                ''   => __( 'پیش‌فرض', 'iv-landing' ),
+                                '400' => '400',
+                                '500' => '500',
+                                '600' => '600',
+                                '700' => '700',
+                                '800' => '800',
+                                '900' => '900',
+                        ),
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-title' => 'font-weight: {{VALUE}} !important;',
+                        ),
+                )
         );
 
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'description_typography',
-                        'label'    => 'تایپوگرافی توضیحات',
-                        'selector' => '{{WRAPPER}} .iv-hero-sub',
-                ]
+        $this->add_responsive_control(
+                'title_line_height',
+                array(
+                        'label'      => __( 'ارتفاع خط', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'em', 'px' ),
+                        'range'      => array(
+                                'em' => array( 'min' => 0.9, 'max' => 2.5, 'step' => 0.05 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-title' => 'line-height: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'title_margin',
+                array(
+                        'label'      => __( 'فاصله عنوان', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', 'em' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 8) استایل: زیرعنوان
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_subtitle',
+                array(
+                        'label' => __( 'زیرعنوان', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_responsive_control(
+                'subtitle_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 12, 'max' => 32 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-sub' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'subtitle_color',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-sub' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'subtitle_line_height',
+                array(
+                        'label'      => __( 'ارتفاع خط', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'em', 'px' ),
+                        'range'      => array(
+                                'em' => array( 'min' => 1, 'max' => 3, 'step' => 0.05 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-sub' => 'line-height: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 9) استایل: دکمه‌ها (عمومی)
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_buttons',
+                array(
+                        'label' => __( 'دکمه‌ها', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_responsive_control(
+                'btn_padding',
+                array(
+                        'label'      => __( 'پدینگ دکمه‌ها', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', 'em' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'btn_radius',
+                array(
+                        'label'      => __( 'Border Radius دکمه‌ها', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', '%' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'btn_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت دکمه‌ها', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 26 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'ctas_gap',
+                array(
+                        'label'      => __( 'فاصله بین دکمه‌ها', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 0, 'max' => 60 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-ctas' => 'gap: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta1_heading',
+                array(
+                        'label'     => __( 'دکمه اصلی', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::HEADING,
+                        'separator' => 'before',
+                )
+        );
+
+        $this->add_control(
+                'cta1_bg',
+                array(
+                        'label'     => __( 'رنگ پس‌زمینه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-gold' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta1_color',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-gold' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta1_hover_bg',
+                array(
+                        'label'     => __( 'پس‌زمینه در Hover', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-gold:hover' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta2_heading',
+                array(
+                        'label'     => __( 'دکمه دوم', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::HEADING,
+                        'separator' => 'before',
+                )
+        );
+
+        $this->add_control(
+                'cta2_bg',
+                array(
+                        'label'     => __( 'رنگ پس‌زمینه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-ghost-light' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta2_color',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-ghost-light' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'cta2_border_color',
+                array(
+                        'label'     => __( 'رنگ حاشیه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-ghost-light' => 'border-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 10) استایل: متن اعتماد
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_trust',
+                array(
+                        'label' => __( 'متن اعتماد', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
         );
 
         $this->add_control(
                 'trust_color',
-                [
-                        'label'     => 'رنگ متن اعتمادسازی',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-trust' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'trust_typography',
-                        'label'    => 'تایپوگرافی متن اعتمادسازی',
-                        'selector' => '{{WRAPPER}} .iv-hero-trust',
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-trust' => 'color: {{VALUE}} !important;',
+                        ),
+                )
         );
 
         $this->add_responsive_control(
-                'content_alignment',
-                [
-                        'label'     => 'تراز محتوای هیرو',
-                        'type'      => \Elementor\Controls_Manager::CHOOSE,
-                        'options'   => [
-                                'right' => [
-                                        'title' => 'راست',
-                                        'icon'  => 'eicon-text-align-right',
-                                ],
-                                'center' => [
-                                        'title' => 'وسط',
-                                        'icon'  => 'eicon-text-align-center',
-                                ],
-                                'left' => [
-                                        'title' => 'چپ',
-                                        'icon'  => 'eicon-text-align-left',
-                                ],
-                        ],
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-copy' => 'text-align: {{VALUE}};',
-                        ],
-                ]
+                'trust_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 22 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-trust' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->end_controls_section();
 
-        /* -------------------------------------------------
-         * استایل دکمه‌ها
-         * ------------------------------------------------- */
-
+        /* =========================================================
+         * 11) استایل: متن اسکرول
+         * ========================================================= */
         $this->start_controls_section(
-                'section_buttons_style',
-                [
-                        'label' => 'استایل دکمه‌ها',
+                'style_scroll',
+                array(
+                        'label' => __( 'متن اسکرول', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'buttons_typography',
-                        'label'    => 'تایپوگرافی دکمه‌ها',
-                        'selector' => '{{WRAPPER}} .iv-hero-ctas .iv-btn',
-                ]
+                )
         );
 
         $this->add_control(
-                'primary_button_color',
-                [
-                        'label'     => 'رنگ متن دکمه اصلی',
+                'scroll_color',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-gold' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_control(
-                'primary_button_background',
-                [
-                        'label'     => 'رنگ پس‌زمینه دکمه اصلی',
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-gold' => 'background-color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_control(
-                'secondary_button_color',
-                [
-                        'label'     => 'رنگ متن دکمه دوم',
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-ghost-light' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_control(
-                'secondary_button_border_color',
-                [
-                        'label'     => 'رنگ کادر دکمه دوم',
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-hero-ctas .iv-btn-ghost-light' => 'border-color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->end_controls_section();
-
-        /* -------------------------------------------------
-         * تنظیمات تصویر
-         * ------------------------------------------------- */
-
-        $this->start_controls_section(
-                'section_image_style',
-                [
-                        'label' => 'تنظیمات تصویر',
-                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-hero-scroll' => 'color: {{VALUE}} !important;',
+                        ),
+                )
         );
 
         $this->add_responsive_control(
-                'image_position',
-                [
-                        'label'       => 'موقعیت تصویر',
-                        'type'        => \Elementor\Controls_Manager::SELECT,
-                        'default'     => 'center center',
-                        'options'     => [
-                                'center center' => 'وسط',
-                                'center top'    => 'بالا',
-                                'center bottom' => 'پایین',
-                                'right center'  => 'راست',
-                                'left center'   => 'چپ',
-                        ],
-                        'selectors'   => [
-                                '{{WRAPPER}} .iv-hero-media img' => 'object-position: {{VALUE}};',
-                        ],
-                ]
+                'scroll_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 8, 'max' => 20 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-scroll' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 12) استایل: چیدمان محتوا
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_content',
+                array(
+                        'label' => __( 'چیدمان محتوا', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_responsive_control(
+                'copy_max_width',
+                array(
+                        'label'      => __( 'حداکثر عرض محتوا', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', '%' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 300, 'max' => 1200 ),
+                                '%'  => array( 'min' => 30, 'max' => 100 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-copy' => 'max-width: {{SIZE}}{{UNIT}};',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'content_padding',
+                array(
+                        'label'      => __( 'پدینگ محتوا', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', 'em', '%' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-hero-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ),
+                )
         );
 
         $this->end_controls_section();
     }
 
-    /**
-     * تولید HTML آیکون با کتابخانه Elementor.
-     */
-    private function render_icon( array $icon, string $class = '' ): void {
-
-        if ( empty( $icon['value'] ) ) {
-            return;
-        }
-
-        $attributes = [
-                'aria-hidden' => 'true',
-                'class'       => $class,
-        ];
-
-        \Elementor\Icons_Manager::render_icon(
-                $icon,
-                $attributes,
-                'span'
-        );
-    }
-
-    /**
-     * ساخت ویژگی‌های لینک Elementor.
-     */
-    private function get_link_attributes( array $link ): string {
-
-        $url = ! empty( $link['url'] ) ? $link['url'] : '#';
-
-        $attributes = ' href="' . esc_url( $url ) . '"';
-
-        if ( ! empty( $link['is_external'] ) ) {
-            $attributes .= ' target="_blank"';
-        }
-
-        $rel = [];
-
-        if ( ! empty( $link['nofollow'] ) ) {
-            $rel[] = 'nofollow';
-        }
-
-        if ( ! empty( $link['is_external'] ) ) {
-            $rel[] = 'noopener';
-        }
-
-        if ( $rel ) {
-            $attributes .= ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
-        }
-
-        return $attributes;
-    }
-
-    protected function render(): void {
-
+    protected function render() {
         $settings = $this->get_settings_for_display();
 
-        $image_url = ! empty( $settings['hero_image']['url'] )
-                ? $settings['hero_image']['url']
-                : 'images/hero.webp';
+        // ----- تصویر پس‌زمینه -----
+        if ( 'custom' === $settings['bg_source'] && ! empty( $settings['bg_image']['url'] ) ) {
+            $bg_url = $settings['bg_image']['url'];
+        } else {
+            $bg_url = 'images/hero.webp';
+        }
 
-        $image_alt = ! empty( $settings['hero_image_alt'] )
-                ? $settings['hero_image_alt']
-                : '';
+        // ----- لینک دکمه ۱ -----
+        $cta1_url      = ! empty( $settings['cta1_link']['url'] ) ? $settings['cta1_link']['url'] : '#iv-booking';
+        $cta1_target   = ! empty( $settings['cta1_link']['is_external'] ) ? ' target="_blank"' : '';
+        $cta1_nofollow = ! empty( $settings['cta1_link']['nofollow'] ) ? ' rel="nofollow"' : '';
 
-        $primary_url = $settings['primary_button_url'] ?? [];
-        $secondary_url = $settings['secondary_button_url'] ?? [];
-
-        $show_pattern = ( $settings['show_pattern'] ?? 'yes' ) === 'yes';
-        $show_blobs   = ( $settings['show_blobs'] ?? 'yes' ) === 'yes';
-        $show_scroll  = ( $settings['show_scroll'] ?? 'yes' ) === 'yes';
-
+        // ----- لینک دکمه ۲ -----
+        $cta2_url      = ! empty( $settings['cta2_link']['url'] ) ? $settings['cta2_link']['url'] : '#iv-services';
+        $cta2_target   = ! empty( $settings['cta2_link']['is_external'] ) ? ' target="_blank"' : '';
+        $cta2_nofollow = ! empty( $settings['cta2_link']['nofollow'] ) ? ' rel="nofollow"' : '';
         ?>
-
         <section class="iv-hero" id="iv-hero">
-
             <div class="iv-hero-media">
-                <img
-                        src="<?php echo esc_url( $image_url ); ?>"
-                        alt="<?php echo esc_attr( $image_alt ); ?>"
-                        fetchpriority="high"
-                        decoding="async"
-                        width="1600"
-                        height="900"
-                />
+                <img src="<?php echo esc_url( $bg_url ); ?>" alt="<?php echo esc_attr( $settings['bg_alt'] ); ?>" fetchpriority="high" decoding="async" width="1600" height="900"/>
             </div>
-
             <div class="iv-hero-overlay" aria-hidden="true"></div>
-
-            <?php if ( $show_pattern ) : ?>
-                <div class="iv-hero-pattern" aria-hidden="true"></div>
-            <?php endif; ?>
-
-            <?php if ( $show_blobs ) : ?>
-                <div class="iv-hero-blob iv-hero-blob-1" aria-hidden="true"></div>
-                <div class="iv-hero-blob iv-hero-blob-2" aria-hidden="true"></div>
-            <?php endif; ?>
+            <div class="iv-hero-pattern" aria-hidden="true"></div>
+            <div class="iv-hero-blob iv-hero-blob-1" aria-hidden="true"></div>
+            <div class="iv-hero-blob iv-hero-blob-2" aria-hidden="true"></div>
 
             <div class="iv-container iv-hero-content">
-
                 <div class="iv-hero-copy">
-
                     <div class="iv-hero-eyebrow">
                         <span class="iv-dot"></span>
-                        <span><?php echo esc_html( $settings['eyebrow_text'] ?? '' ); ?></span>
+                        <span><?php echo esc_html( $settings['eyebrow_text'] ); ?></span>
                     </div>
-
-                    <?php if ( ! empty( $settings['title'] ) ) : ?>
-                        <h1 class="iv-hero-title">
-                            <?php echo esc_html( $settings['title'] ); ?>
-                        </h1>
-                    <?php endif; ?>
-
-                    <?php if ( ! empty( $settings['description'] ) ) : ?>
-                        <p class="iv-hero-sub">
-                            <?php echo esc_html( $settings['description'] ); ?>
-                        </p>
-                    <?php endif; ?>
-
+                    <h1 class="iv-hero-title"><?php echo esc_html( $settings['title'] ); ?></h1>
+                    <p class="iv-hero-sub"><?php echo esc_html( $settings['subtitle'] ); ?></p>
                     <div class="iv-hero-ctas">
-
-                        <?php if ( ! empty( $settings['primary_button_text'] ) ) : ?>
-                            <a
-                                    class="iv-btn iv-btn-gold"
-                                    <?php echo $this->get_link_attributes( $primary_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                            >
-								<span>
-									<?php echo esc_html( $settings['primary_button_text'] ); ?>
-								</span>
-
-                                <?php
-                                $this->render_icon(
-                                        $settings['primary_button_icon'] ?? [],
-                                        'iv-flip'
+                        <a href="<?php echo esc_url( $cta1_url ); ?>" class="iv-btn iv-btn-gold"<?php echo $cta1_target . $cta1_nofollow; ?>>
+                            <span><?php echo esc_html( $settings['cta1_text'] ); ?></span>
+                            <?php
+                            if ( ! empty( $settings['cta1_icon'] ) && is_array( $settings['cta1_icon'] ) ) {
+                                \Elementor\Icons_Manager::render_icon(
+                                        $settings['cta1_icon'],
+                                        array(
+                                                'aria-hidden' => 'true',
+                                                'class'       => 'iv-flip',
+                                        )
                                 );
+                            } else {
                                 ?>
-                            </a>
-                        <?php endif; ?>
-
-                        <?php if ( ! empty( $settings['secondary_button_text'] ) ) : ?>
-                            <a
-                                    class="iv-btn iv-btn-ghost-light"
-                                    <?php echo $this->get_link_attributes( $secondary_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                            >
-								<span>
-									<?php echo esc_html( $settings['secondary_button_text'] ); ?>
-								</span>
-
+                                <svg class="iv-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                    <polyline points="14 6 8 12 14 18" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                                 <?php
-                                $this->render_icon(
-                                        $settings['secondary_button_icon'] ?? [],
-                                        'iv-hero-secondary-icon'
+                            }
+                            ?>
+                        </a>
+                        <a href="<?php echo esc_url( $cta2_url ); ?>" class="iv-btn iv-btn-ghost-light"<?php echo $cta2_target . $cta2_nofollow; ?>>
+                            <span><?php echo esc_html( $settings['cta2_text'] ); ?></span>
+                            <?php
+                            if ( ! empty( $settings['cta2_icon'] ) && is_array( $settings['cta2_icon'] ) ) {
+                                \Elementor\Icons_Manager::render_icon(
+                                        $settings['cta2_icon'],
+                                        array( 'aria-hidden' => 'true' )
                                 );
+                            } else {
                                 ?>
-                            </a>
-                        <?php endif; ?>
-
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.1 0-2.2-.2-3.2-.6L4 20.5l1.2-4.5A8.5 8.5 0 1 1 21 11.5z" stroke-linejoin="round"/>
+                                </svg>
+                                <?php
+                            }
+                            ?>
+                        </a>
                     </div>
-
-                    <?php if ( ! empty( $settings['trust_text'] ) ) : ?>
-                        <p class="iv-hero-trust">
-                            <?php echo esc_html( $settings['trust_text'] ); ?>
-                        </p>
-                    <?php endif; ?>
-
+                    <p class="iv-hero-trust"><?php echo esc_html( $settings['trust_text'] ); ?></p>
                 </div>
-
             </div>
-
-            <?php if ( $show_scroll ) : ?>
-                <div class="iv-hero-scroll" aria-hidden="true">
-                    <?php echo esc_html( $settings['scroll_text'] ?? 'اسکرول' ); ?>
-                </div>
-            <?php endif; ?>
-
+            <div class="iv-hero-scroll" aria-hidden="true"><?php echo esc_html( $settings['scroll_text'] ); ?></div>
         </section>
-
         <?php
     }
 }

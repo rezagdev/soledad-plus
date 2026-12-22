@@ -1,29 +1,35 @@
-
 <?php
+/**
+ * Elementor Widget: soledad-plus About Section
+ *
+ * @package soledad-plus
+ * @since   1.0.0
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 class SP_Demo_Dental_Plus_About_Widget extends \Elementor\Widget_Base {
 
-    public function get_name(): string {
-        return 'dental_plus_about';
+    public function get_name() {
+        return 'demo-dental-plus-about';
     }
 
-    public function get_title(): string {
-        return esc_html__( 'معرفی کلینیک', 'dental-plus' );
+    public function get_title() {
+        return __( 'درباره ما دنتال پلاس', 'iv-landing' );
     }
 
-    public function get_icon(): string {
+    public function get_icon() {
         return 'eicon-info-box';
     }
 
-    public function get_categories(): array {
-        return [ 'sp_dental_plus' ];
+    public function get_categories() {
+        return array( 'sp_dental_plus' );
     }
 
-    public function get_keywords(): array {
-        return [ 'دنتال پلاس', 'درباره کلینیک', 'معرفی', 'about' ];
+    public function get_keywords() {
+        return array( 'about', 'درباره', 'iv', 'landing' );
     }
 
     /**
@@ -43,523 +49,736 @@ class SP_Demo_Dental_Plus_About_Widget extends \Elementor\Widget_Base {
     }
 
 
-    protected function register_controls(): void {
+    protected function register_controls() {
 
+        /* =========================================================
+         * 1) محتوا: تصویر
+         * ========================================================= */
         $this->start_controls_section(
-                'section_content',
-                [
-                        'label' => esc_html__( 'محتوای معرفی کلینیک', 'dental-plus' ),
+                'section_image',
+                array(
+                        'label' => __( 'تصویر', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-                ]
+                )
         );
 
         $this->add_control(
-                'image',
-                [
-                        'label'   => esc_html__( 'تصویر کلینیک', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::MEDIA,
-                        'default' => [
-                                'url' => plugins_url( '../images/about.webp', __FILE__ ),
-                        ],
-                ]
+                'image_source',
+                array(
+                        'label'   => __( 'منبع تصویر', 'iv-landing' ),
+                        'type'    => \Elementor\Controls_Manager::SELECT,
+                        'default' => 'default',
+                        'options' => array(
+                                'default' => __( 'تصویر پیش‌فرض طرح', 'iv-landing' ),
+                                'custom'  => __( 'تصویر سفارشی', 'iv-landing' ),
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'image_custom',
+                array(
+                        'label'     => __( 'انتخاب تصویر', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::MEDIA,
+                        'default'   => array( 'url' => '' ),
+                        'condition' => array( 'image_source' => 'custom' ),
+                )
         );
 
         $this->add_control(
                 'image_alt',
-                [
-                        'label'   => esc_html__( 'متن جایگزین تصویر', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'فضای داخلی آرامش‌بخش کلینیک دنتال پلاس',
-                ]
+                array(
+                        'label'       => __( 'متن جایگزین (Alt)', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'فضای داخلی آرامش‌بخش کلینیک دنتال پلاس',
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'image_width',
+                array(
+                        'label'      => __( 'عرض تصویر', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', '%' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 100, 'max' => 1200 ),
+                                '%'  => array( 'min' => 10, 'max' => 100 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-media img' => 'width: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'image_radius',
+                array(
+                        'label'      => __( 'Border Radius تصویر', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', '%' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-media img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 2) محتوا: نشان (Badge)
+         * ========================================================= */
+        $this->start_controls_section(
+                'section_badge',
+                array(
+                        'label' => __( 'نشان روی تصویر', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
         );
 
         $this->add_control(
                 'badge_text',
-                [
-                        'label'   => esc_html__( 'متن نشان روی تصویر', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'محیطی آرام و استاندارد',
-                ]
+                array(
+                        'label'       => __( 'متن نشان', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'محیطی آرام و استاندارد',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
                 'badge_icon',
-                [
-                        'label'   => esc_html__( 'آیکون نشان تصویر', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::ICONS,
-                        'default' => [
-                                'value'   => 'eicon-star',
-                                'library' => 'eicons',
-                        ],
-                ]
+                array(
+                        'label'            => __( 'آیکون نشان', 'iv-landing' ),
+                        'type'             => \Elementor\Controls_Manager::ICONS,
+                        'fa4compatibility' => 'badge_icon_fa4',
+                        'default'          => array(
+                                'value'   => 'fas fa-star',
+                                'library' => 'fa-solid',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 3) محتوا: عنوان و متن
+         * ========================================================= */
+        $this->start_controls_section(
+                'section_text',
+                array(
+                        'label' => __( 'متن سکشن', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
         );
 
         $this->add_control(
-                'eyebrow',
-                [
-                        'label'   => esc_html__( 'متن بالای عنوان', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'درباره کلینیک',
-                ]
+                'eyebrow_text',
+                array(
+                        'label'       => __( 'متن برچسب کوچک (Eyebrow)', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'درباره کلینیک',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
                 'title',
-                [
-                        'label'   => esc_html__( 'عنوان اصلی', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'تجربه‌ای متفاوت از مراقبت دندانپزشکی',
-                ]
+                array(
+                        'label'       => __( 'عنوان اصلی', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXTAREA,
+                        'default'     => 'تجربه‌ای متفاوت از مراقبت دندانپزشکی',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
-                'description_1',
-                [
-                        'label'   => esc_html__( 'پاراگراف اول', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'    => 4,
-                        'default' => 'ما در دنتال پلاس معتقدیم مراقبت از دندان‌ها فراتر از یک درمان ساده است. توجه به نیازهای فردی، مشاوره دقیق، محیطی آرام و استفاده از روش‌های به‌روز، بخش مهمی از تجربه‌ای است که برای مراجعان خود فراهم می‌کنیم.',
-                ]
+                'paragraph_1',
+                array(
+                        'label'       => __( 'پاراگراف اول', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXTAREA,
+                        'default'     => 'ما در دنتال پلاس معتقدیم مراقبت از دندان‌ها فراتر از یک درمان ساده است. توجه به نیازهای فردی، مشاوره دقیق، محیطی آرام و استفاده از روش‌های به‌روز، بخش مهمی از تجربه‌ای است که برای مراجعان خود فراهم می‌کنیم.',
+                        'label_block' => true,
+                )
         );
 
         $this->add_control(
-                'description_2',
-                [
-                        'label'   => esc_html__( 'پاراگراف دوم', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'    => 3,
-                        'default' => 'هدف ما همراهی با شما در مسیر حفظ سلامت دهان و دندان و دستیابی به لبخندی زیبا و طبیعی است.',
-                ]
-        );
-
-        $this->add_control(
-                'point_1_title',
-                [
-                        'label'   => esc_html__( 'عنوان مزیت اول', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'مشاوره دقیق',
-                ]
-        );
-
-        $this->add_control(
-                'point_1_description',
-                [
-                        'label'   => esc_html__( 'توضیح مزیت اول', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'    => 2,
-                        'default' => 'پیش از هر درمان، شرایط شما بررسی و توضیح داده می‌شود.',
-                ]
-        );
-
-        $this->add_control(
-                'point_1_icon',
-                [
-                        'label'   => esc_html__( 'آیکون مزیت اول', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::ICONS,
-                        'default' => [
-                                'value'   => 'eicon-commenting',
-                                'library' => 'eicons',
-                        ],
-                ]
-        );
-
-        $this->add_control(
-                'point_2_title',
-                [
-                        'label'   => esc_html__( 'عنوان مزیت دوم', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXT,
-                        'default' => 'روش‌های به‌روز',
-                ]
-        );
-
-        $this->add_control(
-                'point_2_description',
-                [
-                        'label'   => esc_html__( 'توضیح مزیت دوم', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::TEXTAREA,
-                        'rows'    => 2,
-                        'default' => 'استفاده از تجهیزات مدرن و رویکردهای روز دندانپزشکی.',
-                ]
-        );
-
-        $this->add_control(
-                'point_2_icon',
-                [
-                        'label'   => esc_html__( 'آیکون مزیت دوم', 'dental-plus' ),
-                        'type'    => \Elementor\Controls_Manager::ICONS,
-                        'default' => [
-                                'value'   => 'eicon-check',
-                                'library' => 'eicons',
-                        ],
-                ]
+                'paragraph_2',
+                array(
+                        'label'       => __( 'پاراگراف دوم', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXTAREA,
+                        'default'     => 'هدف ما همراهی با شما در مسیر حفظ سلامت دهان و دندان و دستیابی به لبخندی زیبا و طبیعی است.',
+                        'label_block' => true,
+                )
         );
 
         $this->end_controls_section();
 
-        /*
-         * تنظیمات تصویر
-         */
+        /* =========================================================
+         * 4) محتوا: نقاط کلیدی (Repeater)
+         * ========================================================= */
         $this->start_controls_section(
-                'section_image_style',
-                [
-                        'label' => esc_html__( 'استایل تصویر', 'dental-plus' ),
+                'section_points',
+                array(
+                        'label' => __( 'نقاط کلیدی', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                )
+        );
+
+        $repeater = new \Elementor\Repeater();
+
+        $repeater->add_control(
+                'point_icon',
+                array(
+                        'label'            => __( 'آیکون', 'iv-landing' ),
+                        'type'             => \Elementor\Controls_Manager::ICONS,
+                        'fa4compatibility' => 'point_icon_fa4',
+                        'default'          => array(
+                                'value'   => 'fas fa-check',
+                                'library' => 'fa-solid',
+                        ),
+                )
+        );
+
+        $repeater->add_control(
+                'point_title',
+                array(
+                        'label'       => __( 'عنوان', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXT,
+                        'default'     => 'مشاوره دقیق',
+                        'label_block' => true,
+                )
+        );
+
+        $repeater->add_control(
+                'point_desc',
+                array(
+                        'label'       => __( 'توضیح', 'iv-landing' ),
+                        'type'        => \Elementor\Controls_Manager::TEXTAREA,
+                        'default'     => 'پیش از هر درمان، شرایط شما بررسی و توضیح داده می‌شود.',
+                        'label_block' => true,
+                )
+        );
+
+        $this->add_control(
+                'points',
+                array(
+                        'label'   => __( 'نقاط کلیدی', 'iv-landing' ),
+                        'type'    => \Elementor\Controls_Manager::REPEATER,
+                        'fields'  => $repeater->get_controls(),
+                        'default' => array(
+                                array(
+                                        'point_icon'  => array( 'value' => 'fas fa-comment-dots', 'library' => 'fa-solid' ),
+                                        'point_title' => 'مشاوره دقیق',
+                                        'point_desc'  => 'پیش از هر درمان، شرایط شما بررسی و توضیح داده می‌شود.',
+                                ),
+                                array(
+                                        'point_icon'  => array( 'value' => 'fas fa-check', 'library' => 'fa-solid' ),
+                                        'point_title' => 'روش‌های به‌روز',
+                                        'point_desc'  => 'استفاده از تجهیزات مدرن و رویکردهای روز دندانپزشکی.',
+                                ),
+                        ),
+                        'title_field' => '{{{ point_title }}}',
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 5) استایل: چیدمان کلی
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_layout',
+                array(
+                        'label' => __( 'چیدمان', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
+                )
         );
 
         $this->add_responsive_control(
-                'image_width',
-                [
-                        'label'      => esc_html__( 'عرض تصویر', 'dental-plus' ),
+                'grid_gap',
+                array(
+                        'label'      => __( 'فاصله بین دو ستون', 'iv-landing' ),
                         'type'       => \Elementor\Controls_Manager::SLIDER,
-                        'size_units' => [ '%', 'px' ],
-                        'range'      => [
-                                '%' => [
-                                        'min' => 20,
-                                        'max' => 100,
-                                ],
-                                'px' => [
-                                        'min' => 100,
-                                        'max' => 1000,
-                                ],
-                        ],
-                        'selectors'  => [
-                                '{{WRAPPER}} .iv-trust-media img' => 'width: {{SIZE}}{{UNIT}};',
-                        ],
-                ]
+                        'size_units' => array( 'px', '%', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 0, 'max' => 200 ),
+                                'em' => array( 'min' => 0, 'max' => 10 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-grid' => 'gap: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->add_control(
-                'image_border_radius',
-                [
-                        'label'      => esc_html__( 'گردی گوشه‌های تصویر', 'dental-plus' ),
+                'section_padding',
+                array(
+                        'label'      => __( 'پدینگ سکشن', 'iv-landing' ),
                         'type'       => \Elementor\Controls_Manager::DIMENSIONS,
-                        'size_units' => [ 'px', '%' ],
-                        'selectors'  => [
-                                '{{WRAPPER}} .iv-trust-media img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                        ],
-                ]
+                        'size_units' => array( 'px', 'em', '%' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-section' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ),
+                )
         );
 
         $this->add_control(
-                'badge_background',
-                [
-                        'label'     => esc_html__( 'رنگ پس‌زمینه نشان', 'dental-plus' ),
+                'section_bg',
+                array(
+                        'label'     => __( 'رنگ پس‌زمینه سکشن', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-badge' => 'background-color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_control(
-                'badge_color',
-                [
-                        'label'     => esc_html__( 'رنگ متن و آیکون نشان', 'dental-plus' ),
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-badge' => 'color: {{VALUE}};',
-                        ],
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-section' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
         );
 
         $this->end_controls_section();
 
-        /*
-         * استایل متن
-         */
+        /* =========================================================
+         * 6) استایل: برچسب کوچک (Eyebrow)
+         * ========================================================= */
         $this->start_controls_section(
-                'section_text_style',
-                [
-                        'label' => esc_html__( 'استایل متن‌ها', 'dental-plus' ),
+                'style_eyebrow',
+                array(
+                        'label' => __( 'برچسب کوچک', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'title_typography',
-                        'label'    => esc_html__( 'تایپوگرافی عنوان', 'dental-plus' ),
-                        'selector' => '{{WRAPPER}} .iv-trust-text .iv-section-title',
-                ]
-        );
-
-        $this->add_control(
-                'title_color',
-                [
-                        'label'     => esc_html__( 'رنگ عنوان', 'dental-plus' ),
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-text .iv-section-title' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'description_typography',
-                        'label'    => esc_html__( 'تایپوگرافی توضیحات', 'dental-plus' ),
-                        'selector' => '{{WRAPPER}} .iv-trust-text > p',
-                ]
-        );
-
-        $this->add_control(
-                'description_color',
-                [
-                        'label'     => esc_html__( 'رنگ توضیحات', 'dental-plus' ),
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-text > p' => 'color: {{VALUE}};',
-                        ],
-                ]
+                )
         );
 
         $this->add_control(
                 'eyebrow_color',
-                [
-                        'label'     => esc_html__( 'رنگ متن بالای عنوان', 'dental-plus' ),
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-text .iv-eyebrow' => 'color: {{VALUE}};',
-                        ],
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-eyebrow' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'eyebrow_dot_color',
+                array(
+                        'label'     => __( 'رنگ نقطه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-eyebrow .iv-dot' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'eyebrow_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 28 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-eyebrow' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->end_controls_section();
 
-        /*
-         * استایل مزیت‌ها
-         */
+        /* =========================================================
+         * 7) استایل: عنوان
+         * ========================================================= */
         $this->start_controls_section(
-                'section_points_style',
-                [
-                        'label' => esc_html__( 'استایل مزیت‌ها', 'dental-plus' ),
+                'style_title',
+                array(
+                        'label' => __( 'عنوان اصلی', 'iv-landing' ),
                         'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                ]
+                )
         );
 
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'point_title_typography',
-                        'label'    => esc_html__( 'تایپوگرافی عنوان مزیت‌ها', 'dental-plus' ),
-                        'selector' => '{{WRAPPER}} .iv-trust-point b',
-                ]
-        );
-
-        $this->add_control(
-                'point_title_color',
-                [
-                        'label'     => esc_html__( 'رنگ عنوان مزیت‌ها', 'dental-plus' ),
-                        'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-point b' => 'color: {{VALUE}};',
-                        ],
-                ]
-        );
-
-        $this->add_group_control(
-                \Elementor\Group_Control_Typography::get_type(),
-                [
-                        'name'     => 'point_description_typography',
-                        'label'    => esc_html__( 'تایپوگرافی توضیح مزیت‌ها', 'dental-plus' ),
-                        'selector' => '{{WRAPPER}} .iv-trust-point span',
-                ]
+        $this->add_responsive_control(
+                'title_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 14, 'max' => 80 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-section-title' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->add_control(
-                'point_description_color',
-                [
-                        'label'     => esc_html__( 'رنگ توضیح مزیت‌ها', 'dental-plus' ),
+                'title_color',
+                array(
+                        'label'     => __( 'رنگ عنوان', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-point span' => 'color: {{VALUE}};',
-                        ],
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-section-title' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'title_font_weight',
+                array(
+                        'label'     => __( 'وزن فونت', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::SELECT,
+                        'options'   => array(
+                                ''   => __( 'پیش‌فرض', 'iv-landing' ),
+                                '400' => '400',
+                                '500' => '500',
+                                '600' => '600',
+                                '700' => '700',
+                                '800' => '800',
+                        ),
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-section-title' => 'font-weight: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'title_line_height',
+                array(
+                        'label'      => __( 'ارتفاع خط', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'em', 'px' ),
+                        'range'      => array(
+                                'em' => array( 'min' => 0.8, 'max' => 2.5, 'step' => 0.05 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-section-title' => 'line-height: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'title_margin',
+                array(
+                        'label'      => __( 'فاصله عنوان', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => array( 'px', 'em' ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-section-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 8) استایل: پاراگراف‌ها
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_paragraphs',
+                array(
+                        'label' => __( 'پاراگراف‌ها', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_responsive_control(
+                'para_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em', 'rem' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 12, 'max' => 30 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-text > p' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'para_color',
+                array(
+                        'label'     => __( 'رنگ متن', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-text > p' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'para_line_height',
+                array(
+                        'label'      => __( 'ارتفاع خط', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'em', 'px' ),
+                        'range'      => array(
+                                'em' => array( 'min' => 1, 'max' => 3, 'step' => 0.05 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-text > p' => 'line-height: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'para_spacing',
+                array(
+                        'label'      => __( 'فاصله بین پاراگراف‌ها', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 0, 'max' => 60 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-text > p' => 'margin-bottom: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
+
+        /* =========================================================
+         * 9) استایل: نقاط کلیدی
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_points',
+                array(
+                        'label' => __( 'نقاط کلیدی', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
         );
 
         $this->add_control(
                 'point_icon_color',
-                [
-                        'label'     => esc_html__( 'رنگ آیکون مزیت‌ها', 'dental-plus' ),
+                array(
+                        'label'     => __( 'رنگ آیکون', 'iv-landing' ),
                         'type'      => \Elementor\Controls_Manager::COLOR,
-                        'selectors' => [
-                                '{{WRAPPER}} .iv-trust-point .elementor-icon' => 'color: {{VALUE}};',
-                                '{{WRAPPER}} .iv-trust-point .elementor-icon svg' => 'fill: {{VALUE}};',
-                        ],
-                ]
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-point > svg' => 'color: {{VALUE}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > i'   => 'color: {{VALUE}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > .iv-icon svg' => 'color: {{VALUE}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > .iv-icon i'   => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'point_icon_size',
+                array(
+                        'label'      => __( 'اندازه آیکون', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 60 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-point > svg' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > i'   => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > .iv-icon svg' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
+                                '{{WRAPPER}} .iv-trust-point > .iv-icon i'   => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->add_control(
-                'point_icon_size',
-                [
-                        'label'      => esc_html__( 'اندازه آیکون مزیت‌ها', 'dental-plus' ),
+                'point_title_color',
+                array(
+                        'label'     => __( 'رنگ عنوان نقطه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-point b' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'point_title_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت عنوان نقطه', 'iv-landing' ),
                         'type'       => \Elementor\Controls_Manager::SLIDER,
-                        'size_units' => [ 'px' ],
-                        'range'      => [
-                                'px' => [
-                                        'min' => 10,
-                                        'max' => 80,
-                                ],
-                        ],
-                        'selectors'  => [
-                                '{{WRAPPER}} .iv-trust-point .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-                                '{{WRAPPER}} .iv-trust-point .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                        ],
-                ]
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 12, 'max' => 30 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-point b' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'point_desc_color',
+                array(
+                        'label'     => __( 'رنگ توضیح نقطه', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-point span' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'point_desc_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت توضیح نقطه', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 24 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-point span' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'points_gap',
+                array(
+                        'label'      => __( 'فاصله بین نقاط', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 0, 'max' => 80 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-points' => 'gap: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
         );
 
         $this->end_controls_section();
 
+        /* =========================================================
+         * 10) استایل: نشان (Badge)
+         * ========================================================= */
+        $this->start_controls_section(
+                'style_badge',
+                array(
+                        'label' => __( 'نشان روی تصویر', 'iv-landing' ),
+                        'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                )
+        );
+
+        $this->add_control(
+                'badge_bg',
+                array(
+                        'label'     => __( 'پس‌زمینه نشان', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-badge' => 'background-color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_control(
+                'badge_color',
+                array(
+                        'label'     => __( 'رنگ متن نشان', 'iv-landing' ),
+                        'type'      => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => array(
+                                '{{WRAPPER}} .iv-trust-badge' => 'color: {{VALUE}} !important;',
+                        ),
+                )
+        );
+
+        $this->add_responsive_control(
+                'badge_font_size',
+                array(
+                        'label'      => __( 'اندازه فونت نشان', 'iv-landing' ),
+                        'type'       => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => array( 'px', 'em' ),
+                        'range'      => array(
+                                'px' => array( 'min' => 10, 'max' => 22 ),
+                        ),
+                        'selectors'  => array(
+                                '{{WRAPPER}} .iv-trust-badge' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                        ),
+                )
+        );
+
+        $this->end_controls_section();
     }
 
-    /**
-     * رندر آیکون با استفاده از کتابخانه Elementor
-     */
-    private function render_icon( array $icon ): void {
-        if ( ! empty( $icon['value'] ) ) {
-            \Elementor\Icons_Manager::render_icon(
-                    $icon,
-                    [
-                            'aria-hidden' => 'true',
-                    ]
-            );
-        }
-    }
-
-    protected function render(): void {
-
+    protected function render() {
         $settings = $this->get_settings_for_display();
 
-        $image_url = ! empty( $settings['image']['url'] )
-                ? $settings['image']['url']
-                : plugins_url( '../images/about.webp', __FILE__ );
-
-        $image_alt = ! empty( $settings['image_alt'] )
-                ? $settings['image_alt']
-                : '';
-
+        // ----- تصویر -----
+        if ( 'custom' === $settings['image_source'] && ! empty( $settings['image_custom']['url'] ) ) {
+            $image_url = $settings['image_custom']['url'];
+        } else {
+            $image_url = 'images/about.webp';
+        }
         ?>
-
         <section class="iv-section iv-pastel" id="iv-about" aria-labelledby="iv-about-h">
             <div class="iv-container">
-
                 <div class="iv-trust-grid">
-
                     <div class="iv-trust-media iv-reveal">
-
-                        <?php if ( $image_url ) : ?>
-                            <img
-                                    src="<?php echo esc_url( $image_url ); ?>"
-                                    alt="<?php echo esc_attr( $image_alt ); ?>"
-                                    loading="lazy"
-                                    decoding="async"
-                                    width="880"
-                                    height="1100"
-                            />
-                        <?php endif; ?>
-
-                        <?php if ( ! empty( $settings['badge_text'] ) ) : ?>
-                            <span class="iv-trust-badge">
-								<?php
-                                if ( ! empty( $settings['badge_icon']['value'] ) ) {
-                                    $this->render_icon( $settings['badge_icon'] );
-                                }
+                        <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $settings['image_alt'] ); ?>" loading="lazy" decoding="async" width="880" height="1100"/>
+                        <span class="iv-trust-badge">
+                            <?php
+                            // آیکون نشان با Icons_Manager
+                            if ( ! empty( $settings['badge_icon'] ) && is_array( $settings['badge_icon'] ) ) {
+                                \Elementor\Icons_Manager::render_icon( $settings['badge_icon'], array( 'aria-hidden' => 'true' ) );
+                            } else {
+                                // Fallback به SVG اصلی
                                 ?>
-                                <?php echo esc_html( $settings['badge_text'] ); ?>
-							</span>
-                        <?php endif; ?>
-
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" stroke-linejoin="round"/>
+                                    <path d="M19 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" stroke-linejoin="round"/>
+                                </svg>
+                                <?php
+                            }
+                            ?>
+                            <?php echo esc_html( $settings['badge_text'] ); ?>
+                        </span>
                     </div>
-
                     <div class="iv-trust-text">
-
-                        <div class="iv-section-head iv-reveal">
-
-                            <?php if ( ! empty( $settings['eyebrow'] ) ) : ?>
-                                <span class="iv-eyebrow">
-									<span class="iv-dot"></span>
-									<span><?php echo esc_html( $settings['eyebrow'] ); ?></span>
-								</span>
-                            <?php endif; ?>
-
-                            <?php if ( ! empty( $settings['title'] ) ) : ?>
-                                <h2 class="iv-section-title" id="iv-about-h">
-                                    <?php echo esc_html( $settings['title'] ); ?>
-                                </h2>
-                            <?php endif; ?>
-
+                        <div class="iv-section-head iv-reveal" style="margin-bottom:18px;">
+                            <span class="iv-eyebrow">
+                                <span class="iv-dot"></span>
+                                <span><?php echo esc_html( $settings['eyebrow_text'] ); ?></span>
+                            </span>
+                            <h2 class="iv-section-title" id="iv-about-h"><?php echo esc_html( $settings['title'] ); ?></h2>
                         </div>
-
-                        <?php if ( ! empty( $settings['description_1'] ) ) : ?>
-                            <p class="iv-reveal">
-                                <?php echo esc_html( $settings['description_1'] ); ?>
-                            </p>
-                        <?php endif; ?>
-
-                        <?php if ( ! empty( $settings['description_2'] ) ) : ?>
-                            <p class="iv-reveal">
-                                <?php echo esc_html( $settings['description_2'] ); ?>
-                            </p>
-                        <?php endif; ?>
-
+                        <p class="iv-reveal"><?php echo esc_html( $settings['paragraph_1'] ); ?></p>
+                        <p class="iv-reveal" style="--d:.08s"><?php echo esc_html( $settings['paragraph_2'] ); ?></p>
                         <div class="iv-trust-points">
-
-                            <?php if ( ! empty( $settings['point_1_title'] ) || ! empty( $settings['point_1_description'] ) ) : ?>
-                                <div class="iv-trust-point iv-reveal">
-
-                                    <?php if ( ! empty( $settings['point_1_icon']['value'] ) ) : ?>
-                                        <span class="elementor-icon">
-											<?php $this->render_icon( $settings['point_1_icon'] ); ?>
-										</span>
-                                    <?php endif; ?>
-
-                                    <div>
-                                        <?php if ( ! empty( $settings['point_1_title'] ) ) : ?>
-                                            <b><?php echo esc_html( $settings['point_1_title'] ); ?></b>
-                                        <?php endif; ?>
-
-                                        <?php if ( ! empty( $settings['point_1_description'] ) ) : ?>
-                                            <span><?php echo esc_html( $settings['point_1_description'] ); ?></span>
-                                        <?php endif; ?>
+                            <?php
+                            if ( ! empty( $settings['points'] ) && is_array( $settings['points'] ) ) {
+                                foreach ( $settings['points'] as $index => $point ) {
+                                    $delay = 0.1 + ( $index * 0.06 );
+                                    ?>
+                                    <div class="iv-trust-point iv-reveal" style="--d:<?php echo esc_attr( number_format( $delay, 2 ) ); ?>s">
+                                        <?php
+                                        if ( ! empty( $point['point_icon'] ) && is_array( $point['point_icon'] ) ) {
+                                            \Elementor\Icons_Manager::render_icon( $point['point_icon'], array( 'aria-hidden' => 'true' ) );
+                                        } else {
+                                            // Fallback SVG
+                                            ?>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                <path d="M4.5 12.5l5 5 10-11" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <?php
+                                        }
+                                        ?>
+                                        <div>
+                                            <b><?php echo esc_html( $point['point_title'] ); ?></b>
+                                            <span><?php echo esc_html( $point['point_desc'] ); ?></span>
+                                        </div>
                                     </div>
-
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ( ! empty( $settings['point_2_title'] ) || ! empty( $settings['point_2_description'] ) ) : ?>
-                                <div class="iv-trust-point iv-reveal">
-
-                                    <?php if ( ! empty( $settings['point_2_icon']['value'] ) ) : ?>
-                                        <span class="elementor-icon">
-											<?php $this->render_icon( $settings['point_2_icon'] ); ?>
-										</span>
-                                    <?php endif; ?>
-
-                                    <div>
-                                        <?php if ( ! empty( $settings['point_2_title'] ) ) : ?>
-                                            <b><?php echo esc_html( $settings['point_2_title'] ); ?></b>
-                                        <?php endif; ?>
-
-                                        <?php if ( ! empty( $settings['point_2_description'] ) ) : ?>
-                                            <span><?php echo esc_html( $settings['point_2_description'] ); ?></span>
-                                        <?php endif; ?>
-                                    </div>
-
-                                </div>
-                            <?php endif; ?>
-
+                                    <?php
+                                }
+                            }
+                            ?>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
         </section>
-
         <?php
     }
 }

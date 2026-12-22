@@ -476,3 +476,54 @@
 	});
 })();
 
+
+function initReveal() {
+	var items = $all('.iv-reveal');
+
+	if (!items.length) return;
+
+	const isElementorEditor =
+		document.body.classList.contains('elementor-editor-active') ||
+		(window.elementorFrontend && window.elementorFrontend.isEditMode());
+
+	// در ویرایشگر Elementor تمام عناصر را فوراً نمایش بده
+	if (isElementorEditor) {
+		items.forEach(function (el) {
+			el.classList.add('iv-in');
+		});
+
+		return;
+	}
+
+	// حالت عادی سایت
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		items.forEach(function (el) {
+			el.classList.add('iv-in');
+		});
+
+		return;
+	}
+
+	if (!('IntersectionObserver' in window)) {
+		items.forEach(function (el) {
+			el.classList.add('iv-in');
+		});
+
+		return;
+	}
+
+	const observer = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('iv-in');
+				observer.unobserve(entry.target);
+			}
+		});
+	}, {
+		threshold: 0.12
+	});
+
+	items.forEach(function (el) {
+		observer.observe(el);
+	});
+}

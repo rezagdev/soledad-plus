@@ -23,6 +23,7 @@ define( 'SP_PLUGIN_FILE', __FILE__ );
 define( 'SP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
+require_once SP_PLUGIN_DIR . 'includes/class-menu-manager.php';
 require_once SP_PLUGIN_DIR . 'includes/class-plugin.php';
 
 add_action(

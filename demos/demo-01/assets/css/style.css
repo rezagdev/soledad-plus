@@ -610,3 +610,10 @@ body.admin-bar #iv-landing .iv-site-header{top:32px;}
   #iv-landing .iv-gal-cap{font-size:12.5px;}
 }
 
+body.elementor-editor-active #iv-landing .iv-reveal,
+#iv-landing.iv-elementor-edit .iv-reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
