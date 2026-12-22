@@ -41,7 +41,6 @@ class SP_Demo_Ariana_About_Widget extends \Elementor\Widget_Base {
         return array("sp-demo-02-style" );
 
     }
-
     /**
      * Register script.
      */

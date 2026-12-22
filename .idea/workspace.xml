@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="da1e3431-f502-4883-b813-c734fa6f0ac0" name="Changes" comment="" />
+    <list default="true" id="da1e3431-f502-4883-b813-c734fa6f0ac0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/assets/css/style.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/assets/js/script.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-about.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-contact.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-events.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-faq.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-features.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-footer.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-gallery.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-header.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-hero.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-menu.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-reserve.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/demo-03/widgets/class-testimonials.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/demo-02/widgets/class-about.php" beforeDir="false" afterPath="$PROJECT_DIR$/demos/demo-02/widgets/class-about.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/demo-03/manifest.php" beforeDir="false" afterPath="$PROJECT_DIR$/demos/demo-03/manifest.php" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,6 +38,21 @@
       </list>
     </option>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;rezagdev&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/rezagdev/soledad-plus.git&quot;,
+    &quot;accountId&quot;: &quot;a67d898e-6372-41ae-af9d-49aec3d19d02&quot;
+  }
+}</component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/bin/php" />
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -27,21 +61,28 @@
   &quot;associatedIndex&quot;: 5
 }</component>
   <component name="ProjectId" id="3NkMX8sTZy9icusn0vV2Z9Opbjf" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/reza/lamp/ui docker/wp-content/plugins/soledad-plus&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/home/reza/lamp/ui docker/wp-content/plugins/soledad-plus",
+    "list.type.of.created.stylesheet": "CSS",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -59,11 +100,23 @@
       <updated>1797786648406</updated>
       <workItem from="1797786649617" duration="9327000" />
       <workItem from="1797935137539" duration="2625000" />
-      <workItem from="1797950704457" duration="259000" />
+      <workItem from="1797950704457" duration="5923000" />
+      <workItem from="1797958716076" duration="1808000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
